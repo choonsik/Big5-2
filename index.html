@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Five 성격 유형 검사 | OCEAN 성격 분석</title>
+    <meta name="description" content="심리학에서 가장 신뢰도 높은 Big Five (OCEAN) 모델 기반 성격 유형 검사입니다. 50개 문항으로 당신의 성격을 과학적으로 분석합니다.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- ==================== INTRO SCREEN ==================== -->
+    <div id="intro-screen" class="screen active">
+        <div class="intro-container">
+            <div class="intro-badge">
+                <span class="badge-icon">🧬</span>
+                <span>과학적 성격 분석</span>
+            </div>
+            <h1 class="intro-title">
+                <span class="title-accent">Big Five</span>
+                <br>성격 유형 검사
+            </h1>
+            <p class="intro-subtitle">
+                심리학계에서 가장 높은 신뢰도와 타당도를 인정받은<br>
+                <strong>OCEAN 5요인 모델</strong> 기반 성격 검사입니다.
+            </p>
+
+            <div class="dimensions-preview">
+                <div class="dim-preview-item" style="--dim-color: #A855F7">
+                    <span class="dim-icon">🎨</span>
+                    <div>
+                        <strong>개방성</strong>
+                        <small>Openness</small>
+                    </div>
+                </div>
+                <div class="dim-preview-item" style="--dim-color: #3B82F6">
+                    <span class="dim-icon">📋</span>
+                    <div>
+                        <strong>성실성</strong>
+                        <small>Conscientiousness</small>
+                    </div>
+                </div>
+                <div class="dim-preview-item" style="--dim-color: #F59E0B">
+                    <span class="dim-icon">⚡</span>
+                    <div>
+                        <strong>외향성</strong>
+                        <small>Extraversion</small>
+                    </div>
+                </div>
+                <div class="dim-preview-item" style="--dim-color: #10B981">
+                    <span class="dim-icon">🤝</span>
+                    <div>
+                        <strong>친화성</strong>
+                        <small>Agreeableness</small>
+                    </div>
+                </div>
+                <div class="dim-preview-item" style="--dim-color: #EF4444">
+                    <span class="dim-icon">💭</span>
+                    <div>
+                        <strong>신경성</strong>
+                        <small>Neuroticism</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-info">
+                <div class="info-item">
+                    <span class="info-icon">📝</span>
+                    <span>50개 문항</span>
+                </div>
+                <div class="info-divider"></div>
+                <div class="info-item">
+                    <span class="info-icon">⏱️</span>
+                    <span>약 5~7분 소요</span>
+                </div>
+                <div class="info-divider"></div>
+                <div class="info-item">
+                    <span class="info-icon">🔒</span>
+                    <span>데이터 미수집</span>
+                </div>
+            </div>
+
+            <button id="start-btn" class="btn-primary" onclick="startTest()">
+                <span>검사 시작하기</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </button>
+
+            <p class="intro-note">
+                본 검사는 IPIP(International Personality Item Pool) 공개 문항을 기반으로 합니다.<br>
+                결과는 참고용이며 전문적인 심리 상담을 대체하지 않습니다.
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== TEST SCREEN ==================== -->
+    <div id="test-screen" class="screen">
+        <div class="test-container">
+            <!-- Progress Bar -->
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span id="progress-text">1 / 50</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div class="dimension-indicator" id="dimension-indicator"></div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="question-wrapper">
+                <div id="question-card" class="question-card">
+                    <div class="question-number" id="question-number">Q1</div>
+                    <p class="question-text" id="question-text"></p>
+                </div>
+            </div>
+
+            <!-- Likert Scale -->
+            <div class="likert-section">
+                <p class="likert-instruction">아래에서 자신에게 가장 해당하는 정도를 선택해 주세요.</p>
+                <div class="likert-scale" id="likert-scale">
+                    <button class="likert-btn" data-value="1" onclick="selectAnswer(1)">
+                        <span class="likert-value">1</span>
+                        <span class="likert-label">매우<br>그렇지 않다</span>
+                    </button>
+                    <button class="likert-btn" data-value="2" onclick="selectAnswer(2)">
+                        <span class="likert-value">2</span>
+                        <span class="likert-label">그렇지<br>않다</span>
+                    </button>
+                    <button class="likert-btn" data-value="3" onclick="selectAnswer(3)">
+                        <span class="likert-value">3</span>
+                        <span class="likert-label">보통<br>이다</span>
+                    </button>
+                    <button class="likert-btn" data-value="4" onclick="selectAnswer(4)">
+                        <span class="likert-value">4</span>
+                        <span class="likert-label">그렇다</span>
+                    </button>
+                    <button class="likert-btn" data-value="5" onclick="selectAnswer(5)">
+                        <span class="likert-value">5</span>
+                        <span class="likert-label">매우<br>그렇다</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="nav-section">
+                <button id="prev-btn" class="btn-secondary" onclick="prevQuestion()" disabled>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    <span>이전</span>
+                </button>
+                <button id="next-btn" class="btn-secondary" onclick="nextQuestion()" disabled>
+                    <span>다음</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== RESULT SCREEN ==================== -->
+    <div id="result-screen" class="screen">
+        <div class="result-container">
+            <!-- Result Header -->
+            <div class="result-header">
+                <div class="result-badge">
+                    <span>📊</span>
+                    <span>Big Five 분석 완료</span>
+                </div>
+                <h1 class="result-title">당신의 성격 프로필</h1>
+                <p class="result-subtitle" id="result-profile-summary"></p>
+            </div>
+
+            <!-- Radar Chart Section -->
+            <div class="chart-card glass-card">
+                <h2 class="section-title">
+                    <span class="section-icon">🔬</span>
+                    성격 5요인 종합 분석
+                </h2>
+                <div class="chart-wrapper">
+                    <canvas id="radar-chart" width="500" height="500"></canvas>
+                </div>
+            </div>
+
+            <!-- Dimension Detail Cards -->
+            <div class="dimensions-grid" id="dimensions-grid">
+                <!-- Filled by JS -->
+            </div>
+
+            <!-- Detailed Analysis -->
+            <div class="analysis-card glass-card">
+                <h2 class="section-title">
+                    <span class="section-icon">📖</span>
+                    종합 성격 분석
+                </h2>
+                <div id="overall-analysis" class="analysis-content"></div>
+            </div>
+
+            <!-- Strengths & Growth -->
+            <div class="two-col-grid">
+                <div class="strength-card glass-card">
+                    <h2 class="section-title">
+                        <span class="section-icon">💪</span>
+                        주요 강점
+                    </h2>
+                    <div id="strengths-content"></div>
+                </div>
+                <div class="growth-card glass-card">
+                    <h2 class="section-title">
+                        <span class="section-icon">🌱</span>
+                        성장 영역
+                    </h2>
+                    <div id="growth-content"></div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="result-actions">
+                <button class="btn-primary" onclick="resetTest()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 4v6h6M23 20v-6h-6"/>
+                        <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+                    </svg>
+                    <span>다시 검사하기</span>
+                </button>
+            </div>
+
+            <!-- Footer -->
+            <div class="result-footer">
+                <p>본 검사는 IPIP(International Personality Item Pool) 공개 문항을 기반으로 하며,<br>
+                심리학적 참고 자료로 활용할 수 있습니다. 전문적인 심리 상담을 대체하지 않습니다.</p>
+                <p class="footer-credit">Big Five Personality Test © 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
